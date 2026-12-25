@@ -1,3 +1,4 @@
+
 # GAPWISE AI — Prototype 1.0
 
 A beginner-friendly multi-agent AI tutoring MVP. It includes six separate agent modules, a central Python orchestrator, a persistent SQLite learner profile/event log, and a web dashboard.
@@ -83,3 +84,6 @@ The API loads the learner profile before agent execution. Agent executions are w
 6. Persist revision tasks and completion status.
 7. Add image-based doubt input and trusted retrieval.
 8. Move SQLite to PostgreSQL/Supabase and add automated tests.
+# GAPWISE-AI
+Intelligent Multi-Agent AI Tutor
+f1804ce40c85b25ac2efb19791ec7e522013aeb9
