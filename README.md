@@ -1,4 +1,6 @@
+# GAPWISE AI 🚀
 
+🌐 **Live Website:** [Open GAPWISE AI](https://gapwise-ai-2.onrender.com)
 # GAPWISE AI — Prototype 1.0
 
 A beginner-friendly multi-agent AI tutoring MVP. It includes six separate agent modules, a central Python orchestrator, a persistent SQLite learner profile/event log, and a web dashboard.
