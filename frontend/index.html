@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAPWISE AI</title>
+<link rel="stylesheet" href="style.css">
+<style>[hidden]{display:none!important} .panel{padding:22px;margin:16px 0} .panel label{display:block;margin:10px 0 6px} .panel input,.panel textarea{width:100%;padding:11px;margin-bottom:8px;font:inherit} .panel button{margin-top:8px}</style>
+</head>
+<body>
+<aside class="sidebar">
+<div class="logo"><h2>GAPWISE <span>AI</span></h2><p>Find the gap. Close it.</p></div>
+<nav>
+<button type="button" class="nav nav-item active" data-page="dashboard">⌂<span>Dashboard</span></button>
+<button type="button" class="nav nav-item" data-page="exam">📝<span>Exam Arena</span></button>
+<button type="button" class="nav nav-item" data-page="gaps">🔍<span>Gap Detective</span></button>
+<button type="button" class="nav nav-item" data-page="concept">📘<span>Concept Master</span></button>
+<button type="button" class="nav nav-item" data-page="revision">🔄<span>Revision Coach</span></button>
+<button type="button" class="nav nav-item" data-page="doubt">💡<span>Doubt Solver</span></button>
+<button type="button" class="nav nav-item" data-page="strategy">🗓️<span>Study Strategist</span></button>
+</nav>
+</aside>
+<main class="main-content">
+<header><h1 id="page-title">Dashboard</h1><div class="profile-chip" id="profile-name">Student</div></header>
+<section class="page show" id="dashboard">
+<div class="stats">
+<article><span>Topics tracked</span><strong id="topic-count">0</strong></article>
+<article><span>Questions attempted</span><strong id="attempt-count">0</strong></article></div>
+<div class="agent-launch-section"><div class="section-heading"><h2>Your study agents</h2></div><div class="agent-launch-grid"><article class="agent-launch-card agent-purple"><span class="agent-icon">📝</span><h3>Exam Arena</h3><p>Test yourself with a short mock exam.</p><button type="button" class="agent-action" data-go="exam">Open Exam Arena</button></article><article class="agent-launch-card agent-blue"><span class="agent-icon">🔍</span><h3>Gap Detective</h3><p>Find weak areas from your test answers.</p><button type="button" class="agent-action" data-go="gaps">Open Gap Detective</button></article><article class="agent-launch-card agent-pink"><span class="agent-icon">📘</span><h3>Concept Master</h3><p>Learn a topic, then explain it back.</p><button type="button" class="agent-action" data-go="concept">Open Concept Master</button></article><article class="agent-launch-card agent-green"><span class="agent-icon">🔄</span><h3>Revision Coach</h3><p>Plan spaced revision sessions.</p><button type="button" class="agent-action" data-go="revision">Open Revision Coach</button></article><article class="agent-launch-card agent-orange"><span class="agent-icon">💡</span><h3>Doubt Solver</h3><p>Get a step-by-step explanation.</p><button type="button" class="agent-action" data-go="doubt">Open Doubt Solver</button></article><article class="agent-launch-card agent-violet"><span class="agent-icon">🗓️</span><h3>Study Strategist</h3><p>Build today’s study timetable.</p><button type="button" class="agent-action" data-go="strategy">Open Study Strategist</button></article></div></div>
+<div class="panel"><div class="panel-head"><h2>Student Brain</h2><button type="button" class="secondary" id="refresh-brain" >↻ Refresh</button></div>
+<p class="muted" id="brain-updated"></p><div class="brain-stats"><div class="stat-card"><h3 id="brain-accuracy">0%</h3><p>Overall accuracy</p></div><div class="stat-card"><h3 id="brain-weak-count">0</h3><p>Weak topics</p></div><div class="stat-card"><h3 id="brain-mastered-count">0</h3><p>Mastered topics</p></div><div class="stat-card"><h3 id="brain-revision-progress">0%</h3><p>Revision progress</p><small id="brain-revision-caption"></small></div></div><div class="brain-columns"><div class="brain-card"><h3>Needs work</h3><small id="brain-weak-label"></small><div id="brain-weak-list"></div></div><div class="brain-card"><h3>Mastered</h3><small id="brain-mastered-label"></small><div id="brain-mastered-list"></div></div></div>
+<div class="brain-card"><h3>Recent activity</h3><div id="brain-activity-list"></div></div></div>
+<div class="panel"><h2>Topic mastery</h2><div id="mastery-list">Complete a mock test to start building your learner profile.</div></div>
+<div class="panel"><h2>Your profile</h2><label for="student-name">Name</label><input id="student-name" maxlength="80"><label for="student-language">Preferred language</label><input id="student-language" maxlength="40" value="English"><button type="button" class="primary" id="save-profile" >Save profile</button></div>
+</section>
+<section class="page" id="exam">
+<div class="panel"><p>Type any topic for a fresh test. Leave it empty for the demo questions.</p>
+<label for="exam-topic">Topic</label><input id="exam-topic" maxlength="120" placeholder="e.g. Photosynthesis">
+<label for="exam-difficulty">Difficulty</label><select id="exam-difficulty"><option>Easy</option><option selected>Medium</option><option>Hard</option></select>
+<label for="exam-count">Number of questions (3–10)</label><input id="exam-count" type="number" min="3" max="10" value="5"><button type="button" class="primary" id="load-quiz" >Start test</button></div><div id="quiz-area"></div>
+</section>
+<section class="page" id="gaps">
+<div class="panel"><p>Take a test first. Your answers are the evidence.</p><button type="button" class="primary" id="analyze-gaps" >Analyse my gaps</button></div><div id="gap-results"></div>
+</section>
+<section class="page" id="concept">
+<div class="concept-progress"><div class="concept-stage active" id="stage-1"><span>1</span><small>Learn</small></div><div class="concept-stage" id="stage-2"><span>2</span><small>Explain</small></div><div class="concept-stage" id="stage-3"><span>3</span><small>Test</small></div><div class="concept-stage" id="stage-4"><span>4</span><small>Apply</small></div></div><div class="panel"><label for="concept-topic">Topic</label><input id="concept-topic" placeholder="e.g. Current electricity"><button type="button" class="primary" id="teach-topic" >Teach me</button> <button type="button" class="secondary" id="reset-concept" hidden>Start over</button></div><div id="concept-result"></div><div class="panel"><label for="student-explanation">Explain it in your own words</label><textarea id="student-explanation" rows="4" ></textarea><button type="button" class="primary" id="teach-back" >Check my explanation</button></div><div id="concept-assessment"></div><div id="concept-application"></div>
+</section>
+<section class="page" id="revision">
+<div class="panel"><label for="revision-topic">Topic to revise</label><input id="revision-topic" ><button type="button" class="primary" id="make-revision" >Create revision schedule</button></div><div id="revision-result"></div>
+</section>
+<section class="page" id="doubt">
+<div class="panel"><label for="doubt-text">Your question</label><textarea id="doubt-text" rows="4" ></textarea><button type="button" class="primary" id="solve-doubt" >Help me solve it</button></div><div id="doubt-result"></div>
+</section>
+<section class="page" id="strategy">
+<div class="panel strategy-form"><label for="study-subjects">Subjects (comma separated)</label><input id="study-subjects" ><label for="study-topics">Topics</label><input id="study-topics" ><label for="study-weak-topics">Weak topics</label><input id="study-weak-topics" ><label for="study-hours">Hours available (1–12)</label><input id="study-hours" type="number" min="1" max="12" value="3"><label for="study-exam-date">Exam date (optional)</label><input id="study-exam-date" type="date"><button type="button" class="primary" id="make-plan" >✨ Generate Study Plan</button></div><div id="strategy-result"></div>
+</section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

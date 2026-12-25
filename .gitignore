@@ -1,0 +1,24 @@
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+**/.env
+
+# Databases
+*.db
+*.sqlite3
+
+# Node dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+build/
+
+# Editors
+.vscode/
